@@ -1,12 +1,29 @@
-# Web性能設計・実装記録
+﻿# Web性能・確認記録
 
-- 対象: Asuteru愛宕橋・1物件1LP
-- 区分: 通常の静的サイト
-- 初回HTML: 見出し、物件概要、賃料例、電話CTAを含む
-- LCP候補: `assets/exterior.png`。初回HTMLで取得し、lazy-loadなし。fetchpriority=high。
-- 下部画像: `assets/room.jpg` と `assets/floor-plan.png`。loading=lazy、表示寸法を指定。
-- JavaScript、外部フォント、動画、WebGL、外部解析タグ: 使用なし
-- CTA: `tel:09037500041`。スマートフォン幅では画面下に固定表示。
-- 動作軽減設定: スムーススクロールとCSS遷移を抑制。本文・電話CTAは初期HTMLから利用可能。
-- 元画像サイズ: 外観 2,612,050 bytes、洋室 332,683 bytes、間取り 50,827 bytes。変換せず利用。
-- LCP・CLS・転送量・応答ヘッダー: 未計測。性能達成は未確認。
+更新: 2026-11-29
+対象: Asuteru愛宕橋 / 通常の静的1ページLP
+公開先: https://asuteru-atagobashi.github.io/landingpage/
+
+## 実装
+- CTA修正版デザイン案を基に、アイボリー・深緑・明朝体の構成へ変更。
+- 元の外観・室内・間取り画像は変更せず保存。表示用WebPを追加。
+- デザイン案の街路イメージは実在の周辺写真ではないため、既存の建物外観で構成。
+- 初期HTMLに見出し・物件概要・電話CTAを含む。JavaScript・外部フォント・動画・WebGL・計測タグなし。
+- LCP候補: 外観。picture/srcset、fetchpriority=high、lazy-loadなし。
+- 下部写真・間取り: loading=lazy、寸法指定。間取りはdetailsで開閉。
+- 電話CTA: ヘッダーと末尾、いずれもtel:09037500041。スマートフォンではヘッダーを固定。
+- prefers-reduced-motionでスムーズスクロールを無効化。
+
+## 画像サイズ（ファイルサイズ、転送量実測ではない）
+| 素材 | 元画像 | WebP |
+| --- | ---: | ---: |
+| 外観 | 2,612,050 bytes | 1536px: 222,560 / 768px: 62,032 bytes |
+| 室内 | 332,683 bytes | 1200px: 123,266 / 640px: 31,044 bytes |
+| 間取り | 50,827 bytes | 元PNGを維持 |
+
+## 確認
+- PASS: ローカル画像・CSSの存在、内部アンカーとID、指定CTA文面、電話リンク2件、元画像のバイト一致。
+- PC: Chromeの実画面で全体構成を確認。間取り展開時の写真の縦位置ずれを発見し、グリッドの上揃えで修正。
+- スマートフォン・タブレット: 確認待ち。
+- 電話リンクは宛先を静的検証。実際の発信は実施していない。
+- LCP / CLS / INP / コールドロード3回 / 実転送量: NOT_TESTED。性能基準適合は未判定。
